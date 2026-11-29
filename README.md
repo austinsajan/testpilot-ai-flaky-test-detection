@@ -233,7 +233,7 @@ branch and the Pull Request in this repository were made from Austin's account.
 Jira project: **TestPilot AI** (key `TPAI`, Scrum) –
 https://testpilot-ai-team5.atlassian.net/jira/software/c/projects/TPAI/boards/3
 
-Sprint: **Sprint 1 - Flaky Test Detection**
+Sprints: **Sprint 1 - Flaky Test Detection** (TPAI-2 to TPAI-7, completed) and **Sprint 2 - Documentation** (TPAI-8)
 
 | Issue | Type | Summary | Delivered in |
 |---|---|---|---|
@@ -244,6 +244,7 @@ Sprint: **Sprint 1 - Flaky Test Detection**
 | [TPAI-5](https://testpilot-ai-team5.atlassian.net/browse/TPAI-5) | Story | Implement Flaky Test Detection Logic | `feature/TPAI-5-flaky-test-detection`, [PR #1](https://github.com/austinsajan/testpilot-ai-flaky-test-detection/pull/1) |
 | [TPAI-6](https://testpilot-ai-team5.atlassian.net/browse/TPAI-6) | Story | Calculate Test Reliability Score | `feature/TPAI-6-reliability-score`, local merge `c53ce82` |
 | [TPAI-7](https://testpilot-ai-team5.atlassian.net/browse/TPAI-7) | Story | Develop Flaky Test Results Display | `feature/TPAI-7-results-display` |
+| [TPAI-8](https://testpilot-ai-team5.atlassian.net/browse/TPAI-8) | Task | Add branch listing, commit history and PR evidence to README | `feature/TPAI-8-readme-evidence`, PR #2 |
 
 Every story has a user story statement and acceptance criteria in its Jira description.
 
@@ -256,6 +257,7 @@ Every story has a user story statement and acceptance criteria in its Jira descr
   - `feature/TPAI-5-flaky-test-detection`
   - `feature/TPAI-6-reliability-score`
   - `feature/TPAI-7-results-display`
+  - `feature/TPAI-8-readme-evidence`
 - **Commit messages** start with the Jira key, e.g. `TPAI-6 Calculate test reliability score with empty-history handling`.
 - Feature branches are merged with `git merge --no-ff` (or through a GitHub Pull Request) so each
   feature appears as a visible merge in the history. Branches are kept on GitHub as a record.
@@ -276,3 +278,66 @@ Example – [Pull Request #1: TPAI-5 Implement flaky test detection logic](https
 the review found that cause keywords matched inside other words ("stack t**race**" → Timing,
 "r**api**d" → Dependency). The fix (`d4d777a`) added whole-word matching and four new tests; after
 re-review the PR was merged into `main` as `76316f2`.
+
+## 16. Repository branch listing
+
+Output of `git branch -a` (local and remote branches):
+
+```
+  feature/TPAI-4-repeated-test-execution
+  feature/TPAI-5-flaky-test-detection
+  feature/TPAI-6-reliability-score
+  feature/TPAI-7-results-display
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/feature/TPAI-4-repeated-test-execution
+  remotes/origin/feature/TPAI-5-flaky-test-detection
+  remotes/origin/feature/TPAI-6-reliability-score
+  remotes/origin/feature/TPAI-7-results-display
+  remotes/origin/main
+```
+
+Live list: https://github.com/austinsajan/testpilot-ai-flaky-test-detection/branches
+
+![GitHub branch listing](docs/screenshots/github_branches.jpg)
+
+## 17. Commit history
+
+Output of `git log --oneline --graph` on `main` (up to the TPAI-7 merge):
+
+```
+*   a11ec41 Merge branch 'feature/TPAI-7-results-display' (TPAI-7)
+|\
+| * e8e9c5e TPAI-7 Add complete README with setup, usage, workflow and Jira links
+| * 1a2e7ab TPAI-7 Develop flaky test results display and command-line interface
+|/
+*   c53ce82 Merge branch 'feature/TPAI-6-reliability-score' (TPAI-6)
+|\
+| * 4bf3757 TPAI-6 Calculate test reliability score with empty-history handling
+|/
+*   76316f2 Merge pull request #1: TPAI-5 Implement flaky test detection logic
+|\
+| * d4d777a TPAI-5 Fix cause keyword matching to whole-word prefixes (review feedback)
+| * 5827381 TPAI-5 Implement flaky test detection logic with pattern analysis
+|/
+*   e407cdb Merge branch 'feature/TPAI-4-repeated-test-execution' (TPAI-4)
+|\
+| * e967d14 TPAI-4 Implement repeated test execution with configurable repetitions
+|/
+* b04758b TPAI-3 Implement test result collection with execution history
+* ee734c3 TPAI-2 Set up project structure for flaky test detection module
+```
+
+Full, up-to-date history: https://github.com/austinsajan/testpilot-ai-flaky-test-detection/commits/main
+
+## 18. Pull Request evidence
+
+[Pull Request #1 – TPAI-5 Implement flaky test detection logic](https://github.com/austinsajan/testpilot-ai-flaky-test-detection/pull/1)
+
+**Pull Request details and description**
+
+![Pull Request #1 details](docs/screenshots/pr1_details.jpg)
+
+**Merged Pull Request**
+
+![Pull Request #1 merged](docs/screenshots/pr1_merged.jpg)
