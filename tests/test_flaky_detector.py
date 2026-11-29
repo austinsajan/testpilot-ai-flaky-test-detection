@@ -62,6 +62,23 @@ def test_unknown_cause_when_message_has_no_hint(make_history):
     assert suspected_causes(make_history("PF", errors="AssertionError: 3 != 4")) == ["Unknown"]
 
 
+@pytest.mark.parametrize(
+    "message",
+    [
+        "AssertionError: see stack trace above",  # 'trace' must not match 'race'
+        "ValueError: rapid retry count wrong",  # 'rapid' must not match 'api'
+        "AssertionError: capital city mismatch",  # 'capital' must not match 'api'
+    ],
+)
+def test_keywords_must_start_a_word(make_history, message):
+    assert suspected_causes(make_history("PF", errors=message)) == ["Unknown"]
+
+
+def test_exception_names_still_detected(make_history):
+    assert suspected_causes(make_history("PF", errors="TimeoutError: no response")) == ["Timing"]
+    assert suspected_causes(make_history("PF", errors="ConnectionError: reset by peer")) == ["Dependency"]
+
+
 def test_causes_only_reported_for_flaky_tests(make_history):
     result = analyse("TC-BUG", make_history("FFF", errors="TimeoutError: timed out"))
     assert result.suspected_causes == []

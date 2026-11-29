@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import List, Sequence
@@ -68,11 +69,22 @@ def count_status_changes(executions: Sequence[TestExecution]) -> int:
     return sum(1 for a, b in zip(ordered, ordered[1:]) if a.status != b.status)
 
 
+def _mentions(text: str, keyword: str) -> bool:
+    """True if a word in `text` starts with `keyword`.
+
+    'race' does not match 'trace' and 'api' does not match 'rapid', but 'timeout'
+    still matches 'TimeoutError' and 'connection' matches 'ConnectionError'.
+    """
+    return re.search(rf"\b{re.escape(keyword)}", text) is not None
+
+
 def suspected_causes(executions: Sequence[TestExecution]) -> List[str]:
     """Look at failure messages for hints of timing, environment or dependency problems."""
     _validate(executions)
     messages = " ".join((e.error_message or "").lower() for e in executions if not e.passed)
-    causes = [cause for cause, words in CAUSE_KEYWORDS.items() if any(w in messages for w in words)]
+    causes = [
+        cause for cause, words in CAUSE_KEYWORDS.items() if any(_mentions(messages, w) for w in words)
+    ]
     return causes or (["Unknown"] if messages.strip() else [])
 
 
